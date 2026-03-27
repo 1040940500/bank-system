@@ -1,0 +1,43 @@
+# ===================================================================
+# 核心银行综合服务管理系统 - 后端配置文件
+# ===================================================================
+
+# 服务端配置
+server:
+  port: 8080
+
+# Spring 全局配置
+spring:
+  # 数据库连接池配置
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/bank_db?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&useSSL=false
+    username: root
+    password: 123456 # 请根据实际情况修改为您本地的 MySQL 密码
+
+  # Redis 缓存配置
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 0
+      # password:       # 如果您的 Redis 设置了密码，请取消注释并填写
+
+# MyBatis-Plus 框架配置
+mybatis-plus:
+  configuration:
+    # 开启控制台打印 SQL 语句，便于开发阶段调试逻辑
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    # 开启自动下划线转驼峰映射 (例如: user_name -> userName)
+    map-underscore-to-camel-case: true
+  # 指定 XML 映射文件的扫描路径
+  mapper-locations: classpath*:/mapper/**/*.xml
+
+# 自定义业务配置
+bank:
+  # JWT 安全令牌配置
+  jwt:
+    # 签名密钥 (请确保与 JwtUtils 中的密钥一致)
+    secret: bank_system_secret_key_2024
+    # Token 有效期（单位：秒），目前设置为 7200 秒（2 小时）
+    expire: 7200
